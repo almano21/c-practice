@@ -1,0 +1,86 @@
+#include <stdio.h>
+
+void findFirstAlert(int* events, int arraySize, int limit, int** result) {
+    *result = NULL;  // Reset the result at the start of every call
+
+    int currentRun = 0;  // Count consecutive failed logins
+
+    // Search the events from the beginning
+    for (int i = 0; i < arraySize; i++) {
+        if (events[i] == 0) {
+            currentRun++;
+
+            // This event completes the first qualifying run
+            if (currentRun == limit) {
+                *result = &events[i];
+                return;
+            }
+        }
+        else {
+            // A successful login breaks the run of failures
+            currentRun = 0;
+        }
+    }
+}
+
+int main(void) {
+    int eventsA[] = { 0, 0, 1, 0, 0, 0, 1, 1 };
+    int eventsB[] = { 0, 1, 0, 0, 1, 0, 0, 1 };
+    int eventsC[] = { 0, 0, 0, 0 };
+    int eventsD[] = { 1, 1, 1 };
+    int placeholder = 0;
+
+    int* alert = NULL;
+    int limit = 3;
+
+    // Check dataset A
+    findFirstAlert(eventsA, sizeof(eventsA) / sizeof(eventsA[0]),
+        limit, &alert);
+    if (alert != NULL) {
+        printf("REVIEW: index %td\n", alert - eventsA);
+    }
+    else {
+        printf("NO ALERT\n");
+    }
+
+    // Check dataset B, reusing alert from the previous call
+    findFirstAlert(eventsB, sizeof(eventsB) / sizeof(eventsB[0]),
+        limit, &alert);
+    if (alert != NULL) {
+        printf("REVIEW: index %td\n", alert - eventsB);
+    }
+    else {
+        printf("NO ALERT\n");
+    }
+
+    // Check dataset C
+    findFirstAlert(eventsC, sizeof(eventsC) / sizeof(eventsC[0]),
+        limit, &alert);
+    if (alert != NULL) {
+        printf("REVIEW: index %td\n", alert - eventsC);
+    }
+    else {
+        printf("NO ALERT\n");
+    }
+
+    // Check dataset D
+    findFirstAlert(eventsD, sizeof(eventsD) / sizeof(eventsD[0]),
+        limit, &alert);
+    if (alert != NULL) {
+        printf("REVIEW: index %td\n", alert - eventsD);
+    }
+    else {
+        printf("NO ALERT\n");
+    }
+
+    // Check zero events. The placeholder is not read because arraySize is 0
+    findFirstAlert(&placeholder, 0, limit, &alert);
+    if (alert != NULL) {
+        printf("REVIEW: index %td\n", alert - &placeholder);
+    }
+    else {
+        printf("NO ALERT\n");
+    }
+
+    return 0;
+}
