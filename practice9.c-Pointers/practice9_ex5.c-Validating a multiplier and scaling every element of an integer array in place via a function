@@ -1,0 +1,80 @@
+#include <stdio.h>
+
+//change each element in original array
+void multiplyArray( int *numbers, int count, int multiplier){
+	for (int i = 0; i < count; i++) {
+		numbers[i] = numbers[i] * multiplier;
+	}
+
+}
+
+int main(void) {
+	int primeNumbers[5] = { 2, 3, 5, 7, 11 };
+	int multiplier;
+
+	//Read and validate multiplier
+	if (scanf_s("%d", &multiplier) != 1)
+	{
+		printf("Error: Invalid input\n");
+		return 1;
+	}
+
+	if (multiplier < -10 || multiplier > 10)
+	{
+		printf("Error: Number must be between -10 and 10\n");
+		return 1;
+	}
+
+	printf("Before: ");
+	for (int i = 0; i < 5; i++) {
+		printf("%d ", primeNumbers[i]);
+
+	}
+	printf("\n");
+
+	// Give the function access to the array and its length
+	multiplyArray(primeNumbers, 5, multiplier);
+
+	// Print the changed array.
+	printf("After: ");
+	for (int i = 0; i < 5; i++)
+	{
+		printf("%d ", primeNumbers[i]);
+	}
+	printf("\n");
+	
+
+
+
+	return 0;
+}
+
+//The function knows how many elements to change 
+// because the caller passes 5 into count.
+//Its loop processes indexes 0 through count - 1.
+
+// Each valid test started with Before: 2 3 5 7 11.
+
+// Test: multiplier 2.
+// Expected: After: 4 6 10 14 22.
+// Actual: After: 4 6 10 14 22.
+
+// Test: multiplier 0.
+// Expected: After: 0 0 0 0 0.
+// Actual: After: 0 0 0 0 0.
+
+// Test: multiplier -1.
+// Expected: After: -2 -3 -5 -7 -11.
+// Actual: After: -2 -3 -5 -7 -11.
+
+// Test: multiplier 10.
+// Expected: After: 20 30 50 70 110.
+// Actual: After: 20 30 50 70 110.
+
+// Test: multiplier 11.
+// Expected: range error; multiplyArray is not called.
+// Actual: range error; multiplyArray was not called.
+
+// Test: input abc.
+// Expected: input error; multiplyArray is not called.
+// Actual: input error; multiplyArray was not called.
