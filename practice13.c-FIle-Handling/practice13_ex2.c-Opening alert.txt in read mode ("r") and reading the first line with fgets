@@ -1,0 +1,25 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+    // Open the file created by Exercise 1 for reading
+    FILE* f = fopen("alert.txt", "r");
+
+    // Check that the file opened before trying to read it
+    if (f == NULL) {
+        puts("Could not open file");
+        return 1;
+    }
+
+    char line[100];
+
+    // Read the first line
+    // fgets returns NULL if it cannot read a line
+    if (fgets(line, sizeof line, f) != NULL) {
+        printf("%s", line);
+    }
+
+    fclose(f);
+
+    return 0;
+}
