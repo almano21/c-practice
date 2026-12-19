@@ -1,0 +1,22 @@
+#include <stdio.h>
+
+int main(void) {
+	int a = 5;
+	int* p1 = &a;
+	int **p2 = &p1;
+
+	// a and **p both access the same value
+	printf("Before: %d %d\n", a, **p2);
+
+	//change a through p2
+	**p2 = 10;
+
+	//both now show the updated value
+	printf("After: %d %d\n", a, **p2);
+
+	// &p1 and p2 both contain the address of p1
+	printf("&p1 = %p\n", (void*)&p1);
+	printf("p2 = %p\n", (void*)p2);
+
+	return 0;
+}
