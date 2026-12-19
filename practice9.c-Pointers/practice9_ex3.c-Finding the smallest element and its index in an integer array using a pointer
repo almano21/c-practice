@@ -1,0 +1,44 @@
+#include <stdio.h>
+
+int main(void) {
+	int numbers[5] = { 64,75,80,65,55 };
+	int *smallest = &numbers[0];
+	int smallestIndex = 0;
+
+	for (int i = 1; i < 5; i++) {
+		if (numbers[i] < *smallest) {
+			smallest = &numbers[i];
+			smallestIndex = i;
+		}
+	}
+
+	printf("Smallest value: %d\n",*smallest);
+	printf("Index: %d", smallestIndex);
+
+
+
+	return 0;
+}
+
+/*
+Test 1: {64, 75, 80, 65, 55}
+Expected: Smallest value: 55; Index: 4.
+Actual: Smallest value: 55; Index: 4.
+
+Test 2: {55, 64, 75, 80, 65}
+Expected: Smallest value: 55; Index: 0.
+Actual: Smallest value: 55; Index: 0.
+
+Test 3: {64, 55, 75, 55, 80}
+Expected: Smallest value: 55; Index: 1.
+Actual: Smallest value: 55; Index: 1.
+
+Test 4: {5, 5, 5, 5, 5}
+Expected: Smallest value: 5; Index: 0.
+Actual: Smallest value: 5; Index: 0.
+
+The array remained unchanged in every test.
+
+Explain: Assigning a new address to smallest changes which
+array element it points to. It does not change an array value.
+*/
