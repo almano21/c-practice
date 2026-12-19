@@ -1,0 +1,29 @@
+#include <stdio.h>
+
+int main(void) {
+    // Open alert.txt for reading
+    FILE* f = fopen("alert.txt", "r");
+
+    // Check that the file opened successfully
+    if (f == NULL) {
+        puts("Could not open file");
+        return 1;
+    }
+
+    char line[100];
+    int count = 0;
+
+    // Read and display every line, counting each successful read
+    while (fgets(line, sizeof line, f) != NULL) {
+        printf("%s", line);
+        count++;
+    }
+
+    // Print the total number of lines after displaying the messages
+    printf("\nLines: %d", count);
+
+    // Close the file after reading
+    fclose(f);
+
+    return 0;
+}
