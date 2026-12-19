@@ -1,0 +1,40 @@
+#include <stdio.h>
+
+struct LoginStats {
+    int failures;
+    int longestRun;
+};
+
+void summariseLogins(int* events, int arraySize,
+    struct LoginStats* out) {
+    // Reset both fields each time the function is called
+    out->failures = 0;
+    out->longestRun = 0;
+
+    // Check every event. A value of 0 means a failed login
+    for (int i = 0; i < arraySize; i++) {
+        if (events[i] == 0) {
+            out->failures++;
+        }
+    }
+}
+
+int main(void) {
+    int events[] = { 0, 0, 1, 0, 0, 0, 1, 1 };
+    int arraySize = sizeof(events) / sizeof(events[0]);
+    struct LoginStats stats;
+
+    // Pass the addresses of the events and stats to the function
+    summariseLogins(events, arraySize, &stats);
+    printf("Dataset A - Failed attempts: %d\n", stats.failures);
+
+    // Run dataset D using the same stats variable
+    int eventsD[] = { 1, 1, 1 };
+    int sizeD = sizeof(eventsD) / sizeof(eventsD[0]);
+
+    summariseLogins(eventsD, sizeD, &stats);
+    printf("Dataset D - Failed attempts: %d\n", stats.failures);
+    printf("Dataset D - Longest run: %d\n", stats.longestRun);
+
+    return 0;
+}
