@@ -1,0 +1,29 @@
+#include <stdio.h>
+
+struct Currency {
+	char code[4];
+	float rateToEUR;
+
+};
+
+int main(void) {
+	struct Currency first = { "EUR", 1.0f};
+	struct Currency second = { "USD", 0.90f};
+
+	printf("%s %.3f\n", first.code, first.rateToEUR);
+	printf("%s %.3f\n", second.code, second.rateToEUR);
+	printf("Size: %zu\n", sizeof(struct Currency));
+
+	return 0;
+}
+//The code array needs 4 characters because a C string ends with the null character '\0'.
+// For example, "EUR" contains E, U, R, and '\0'.
+//The structure may be 8 bytes on some systems,
+// but its actual size can vary because the compiler may add padding.
+// The program uses sizeof(struct Currency) to show the actual size.
+
+/*
+In the lecture example, code uses 4 bytes and float uses 4 bytes,
+so the structure is 8 bytes. However, the compiler may add padding,
+so its size can vary. sizeof(struct Currency) prints the actual size.
+*/
