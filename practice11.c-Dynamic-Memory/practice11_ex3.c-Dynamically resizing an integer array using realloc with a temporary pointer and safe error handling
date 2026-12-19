@@ -1,0 +1,59 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+	int* grades = malloc(3 * sizeof * grades);
+	if (grades == NULL) {
+		puts("Memory error");
+		return 1;
+
+	}
+
+	// Store the initial three grades
+	grades[0] = 80;
+	grades[1] = 90;
+	grades[2] = 100;
+
+
+	// Request space for four integers in total.
+  // Use a temporary pointer so the original grades pointer is not lost if realloc fails
+	int* temp = realloc(grades, 4 * sizeof * grades);
+
+	if (temp == NULL) {
+		puts("Memory error");
+		free(grades);       // The original block is still valid if realloc fails
+		grades = NULL;
+		return 1;
+	}
+
+	// Update grades only after realloc succeeds
+	grades = temp;
+
+	// Now grades has space for four integers
+	grades[3] = 70;
+
+	// The new fourth element is not automatically initialized
+
+	// Print all four grades
+	printf("After resize:\n");
+	for (int i = 0; i < 4; i++) {
+		printf(" %d", grades[i]);
+	}
+	
+
+	// Release the allocated memory and clear the pointer
+	free(grades);
+	grades = NULL;
+
+
+	return 0;
+}
+/*
+realloc may fail to provide the larger block. 
+If it fails, it returns NULL, but the original memory block is still valid. 
+The program stores the result in temp first, checks whether temp is NULL, and only then updates grades.
+If realloc fails, the program prints Memory error, frees the original block, and stops.
+The address may stay the same or change after a successful realloc,
+so the program uses the returned pointer in temp instead of assuming the address is unchanged. 
+
+*/
