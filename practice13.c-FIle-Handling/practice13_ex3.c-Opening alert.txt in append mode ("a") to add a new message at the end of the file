@@ -1,0 +1,19 @@
+#include <stdio.h>
+
+int main(void) {
+    // Open alert.txt to add text at the end without erasing its contents
+    FILE* f = fopen("alert.txt", "a");
+
+    // Check that the file opened successfully
+    if (f == NULL) {
+        puts("Could not open file");
+        return 1;
+    }
+
+    // Add the new message, starting on a new line
+    fputs("New device detected.\n", f);
+
+    fclose(f);
+
+    return 0;
+}
