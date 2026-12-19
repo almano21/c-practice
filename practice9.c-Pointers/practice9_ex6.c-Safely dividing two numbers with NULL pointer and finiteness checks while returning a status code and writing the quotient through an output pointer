@@ -1,0 +1,135 @@
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+#include <math.h>
+
+int divideNumbers(const double* n1, const double* n2, double* result)
+{
+    // Check pointers before accessing their values
+    if (n1 == NULL || n2 == NULL || result == NULL)
+    {
+        return 0;
+    }
+
+    // Check input values and the divisor
+    if (!isfinite(*n1) || !isfinite(*n2) || *n2 == 0.0)
+    {
+        return 0;
+    }
+
+    // Check a local quotient before changing the output
+    double quotient = *n1 / *n2;
+
+    if (!isfinite(quotient))
+    {
+        return 0;
+    }
+
+    *result = quotient;
+    return 1;
+}
+
+int main(void)
+{
+    double number1, number2, result = 123.0;
+
+    // Read and validate two input values
+    if (scanf("%lf %lf", &number1, &number2) != 2)
+    {
+        printf("Error: Invalid input\n");
+        return 1;
+    }
+
+    if (!isfinite(number1) || !isfinite(number2) ||
+        number1 < -1000 || number1 > 1000 ||
+        number2 < -1000 || number2 > 1000)
+    {
+        printf("Error: Invalid input\n");
+        return 1;
+    }
+
+    // Call the function and check its returned status
+    if (divideNumbers(&number1, &number2, &result) == 1)
+    {
+        printf("Status: 1\nResult: %.2f\n", result);
+    }
+    else
+    {
+        printf("Status: 0\nError: Division failed\n");
+    }
+
+    // Required direct function tests
+    number1 = 9.0;
+    number2 = 2.0;
+
+    result = 123.0;
+    printf("Direct test 1 status: %d\n",
+        divideNumbers(NULL, &number2, &result));
+    printf("Result after test 1: %.2f\n", result);
+
+    result = 123.0;
+    printf("Direct test 2 status: %d\n",
+        divideNumbers(&number1, NULL, &result));
+    printf("Result after test 2: %.2f\n", result);
+
+    result = 123.0;
+    printf("Direct test 3 status: %d\n",
+        divideNumbers(&number1, &number2, NULL));
+
+    number1 = 1000.0;
+    number2 = 1e-320;
+    result = 123.0;
+    printf("Direct test 4 status: %d\n",
+        divideNumbers(&number1, &number2, &result));
+    printf("Result after test 4: %.2f\n", result);
+
+    return 0;
+}
+
+// Keyboard test: 9 2.
+// Expected: status 1; result 4.50.
+// Actual: status 1; result 4.50.
+
+// Keyboard test: 0 5.
+// Expected: status 1; result 0.00.
+// Actual: status 1; result 0.00.
+
+// Keyboard test: 5 0.
+// Expected: status 0; error; result stays 123.0.
+// Actual: status 0; error; result stays 123.0.
+
+// Keyboard test: abc 2.
+// Expected: input error; function not called.
+// Actual: input error; function not called.
+
+// Keyboard test: 1001 2.
+// Expected: input error; function not called.
+// Actual: input error; function not called.
+
+// Keyboard test: nan 2.
+// Expected: input error; function not called.
+// Actual: input error; function not called.
+
+// Keyboard test: inf 2.
+// Expected: input error; function not called.
+// Actual: input error; function not called.
+
+// Direct test 1: NULL first input pointer.
+// Expected: status 0; result stays 123.0.
+// Actual: status 0; result stays 123.0.
+
+// Direct test 2: NULL second input pointer.
+// Expected: status 0; result stays 123.0.
+// Actual: status 0; result stays 123.0.
+
+// Direct test 3: NULL output pointer.
+// Expected: status 0; no output pointer accessed.
+// Actual: status 0; no output pointer accessed.
+
+// Direct test 4: 1000.0 divided by 1e-320.
+// Expected: status 0; result stays 123.0.
+// Actual: status 0; result stays 123.0.
+
+// The return status reports success (1) or failure (0).
+// *result is the output value accessed through the result pointer.
+// On success, it receives the quotient.
+// On failure, the function leaves the existing value unchanged.
