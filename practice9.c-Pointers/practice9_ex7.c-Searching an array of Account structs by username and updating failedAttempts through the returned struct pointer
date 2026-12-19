@@ -1,0 +1,170 @@
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+#include <string.h>
+
+struct Account
+{
+    char username[20];
+    int failedAttempts;
+    int blocked;
+};
+
+struct Account* findAccount(struct Account* accounts, int count, const char* username)
+{
+    if (accounts == NULL || username == NULL || count <= 0)
+    {
+        return NULL;
+    }
+
+    for (int i = 0; i < count; i++)
+    {
+        if (strcmp(accounts[i].username, username) == 0)
+        {
+            return &accounts[i];
+        }
+    }
+
+    return NULL;
+}
+
+int main(void)
+{
+    char username[20];
+
+    struct Account accounts[4] =
+    {
+        { "ann", 0, 0 },
+        { "anna", 0, 0 },
+        { "bob", 0, 0 },
+        { "zoe", 0, 0 }
+    };
+
+    if (scanf("%19s", username) != 1)
+    {
+        printf("Error: Invalid input\n");
+        return 1;
+    }
+
+    struct Account* found = findAccount(accounts, 4, username);
+
+    if (found != NULL)
+    {
+        found->failedAttempts++;
+        printf("Found: %s\n", found->username);
+    }
+    else
+    {
+        printf("Not found\n");
+    }
+
+    // Print all accounts after the keyboard search
+    for (int i = 0; i < 4; i++)
+    {
+        printf("%s: failedAttempts=%d, blocked=%d\n", accounts[i].username, accounts[i].failedAttempts, 
+            accounts[i].blocked);
+    }
+
+    // Run the four required direct function tests
+    for (int test = 1; test <= 4; test++)
+    {
+        // Restore the original account data before each test.
+        for (int i = 0; i < 4; i++)
+        {
+            accounts[i].failedAttempts = 0;
+            accounts[i].blocked = 0;
+        }
+
+        if (test == 1)
+        {
+            found = findAccount(NULL, 4, "anna");
+        }
+        else if (test == 2)
+        {
+            found = findAccount(accounts, 4, NULL);
+        }
+        else if (test == 3)
+        {
+            found = findAccount(accounts, 0, "anna");
+        }
+        else
+        {
+            found = findAccount(accounts, -1, "anna");
+        }
+
+        if (found == NULL)
+        {
+            printf("Direct test %d: NULL\n", test);
+        }
+        else
+        {
+            printf("Direct test %d: unexpected match\n", test);
+        }
+
+        for (int i = 0; i < 4; i++)
+        {
+            printf("%s: failedAttempts=%d, blocked=%d\n",
+                accounts[i].username,
+                accounts[i].failedAttempts,
+                accounts[i].blocked);
+        }
+    }
+
+    return 0;
+}
+
+// Original bug: Without braces, only printf belongs to the if.
+// The return executes on the first loop iteration regardless of a match.
+// Therefore, the buggy function always returns &accounts[0].
+
+// Buggy version, input ann:
+// Expected: only ann has failedAttempts=1.
+// Actual: only ann has failedAttempts=1; this input hides the bug.
+
+// Buggy version, input anna:
+// Expected: only anna has failedAttempts=1.
+// Actual: ann has failedAttempts=1; anna remains at 0.
+
+// Corrected keyboard tests, each starting with fresh account data:
+
+// Input anna:
+// Expected: only anna has failedAttempts=1.
+// Actual: only anna has failedAttempts=1.
+
+// Input ann:
+// Expected: only ann has failedAttempts=1.
+// Actual: only ann has failedAttempts=1.
+
+// Input zoe:
+// Expected: only zoe has failedAttempts=1.
+// Actual: only zoe has failedAttempts=1.
+
+// Input unknown:
+// Expected: NULL, not found, no changes.
+// Actual: NULL, not found, no changes.
+
+// Input Anna:
+// Expected: NULL, not found, no changes.
+// Actual: NULL, not found, no changes.
+
+// All usernames and blocked fields stayed unchanged.
+// Every other account's failedAttempts stayed at 0.
+
+// Direct test 1: findAccount(NULL, 4, "anna").
+// Expected: NULL; no changes.
+// Actual: NULL; no changes.
+
+// Direct test 2: findAccount(accounts, 4, NULL).
+// Expected: NULL; no changes.
+// Actual: NULL; no changes.
+
+// Direct test 3: findAccount(accounts, 0, "anna").
+// Expected: NULL; no changes.
+// Actual: NULL; no changes.
+
+// Direct test 4: findAccount(accounts, -1, "anna").
+// Expected: NULL; no changes.
+// Actual: NULL; no changes.
+
+// Explain: findAccount returns the address of an original array element.
+// It does not return a copy of the account.
+// Updating a member through the returned pointer changes that array element.
