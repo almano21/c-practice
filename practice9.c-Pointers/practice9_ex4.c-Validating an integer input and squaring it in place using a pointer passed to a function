@@ -1,0 +1,56 @@
+#include <stdio.h>
+void findSquare(int* number) {
+	*number = *number * *number;
+}
+int main(void) {
+	int number;
+
+	//Read and validate integer
+	if (scanf_s("%d", &number) != 1)
+	{
+		printf("Error: Invalid input\n");
+		return 1;
+	}
+
+	if (number < -100 || number > 100)
+	{
+		printf("Error: Number must be between -100 and 100\n");
+		return 1;
+	}
+
+	findSquare(&number);
+	printf("Square: %d\n", number);
+
+	return 0;
+}
+
+//It needs the address to modify the original variable in main().
+// The assignment through *number stores the square directly in that variable.
+
+// Test: input -5.
+// Expected: Square: 25.
+// Actual: Square: 25.
+
+// Test: input 0.
+// Expected: Square: 0.
+// Actual: Square: 0.
+
+// Test: input 1.
+// Expected: Square: 1.
+// Actual: Square: 1.
+
+// Test: input -100.
+// Expected: Square: 10000.
+// Actual: Square: 10000.
+
+// Test: input 100.
+// Expected: Square: 10000.
+// Actual: Square: 10000.
+
+// Test: input 101.
+// Expected: range error; findSquare is not called.
+// Actual: range error; findSquare was not called.
+
+// Test: input abc.
+// Expected: input error; findSquare is not called.
+// Actual: input error; findSquare was not called.
