@@ -1,0 +1,84 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Currency {
+    char code[4];
+    float rateToEUR;
+};
+
+struct CurrencyList {
+    struct Currency* data;
+    size_t count;
+    size_t capacity;
+};
+
+int main(void) {
+    struct CurrencyList list = { 0 };
+
+    // Allocate the initial space for two currencies
+    list.data = malloc(2 * sizeof * list.data);
+
+    if (list.data == NULL) {
+        puts("Memory error");
+        return 1;
+    }
+
+    list.capacity = 2;
+
+    struct Currency first = { "EUR", 1.0f };
+    struct Currency second = { "USD", 0.90f };
+
+    // Add EUR, then increase count
+    list.data[list.count] = first;
+    list.count++;
+
+    // Add USD, then increase count
+    list.data[list.count] = second;
+    list.count++;
+
+    // Grow the list before adding JPY because it is full
+    if (list.count == list.capacity) {
+        size_t newCapacity = list.capacity * 2;
+
+        // Request space for the full new capacity
+        struct Currency* temp =
+        realloc(list.data, newCapacity * sizeof * temp);
+
+        if (temp == NULL) {
+            puts("Memory error");
+            free(list.data);
+            list.data = NULL;
+            list.count = 0;
+            list.capacity = 0;
+            return 1;
+        }
+
+        // Update the list only after realloc succeeds
+        list.data = temp;
+        list.capacity = newCapacity;
+    }
+
+    struct Currency third = { "JPY", 0.006f };
+
+    // The new element is now within the allocated space
+    list.data[list.count] = third;
+    list.count++;
+
+    // Print only the three stored currencies
+    for (size_t i = 0; i < list.count; i++) {
+        printf("%s %.3f\n",
+            list.data[i].code,
+            list.data[i].rateToEUR);
+    }
+
+    printf("count: %zu, capacity: %zu\n",
+        list.count, list.capacity);
+
+    // Release the allocated memory and reset every list field
+    free(list.data);
+    list.data = NULL;
+    list.count = 0;
+    list.capacity = 0;
+
+    return 0;
+}
