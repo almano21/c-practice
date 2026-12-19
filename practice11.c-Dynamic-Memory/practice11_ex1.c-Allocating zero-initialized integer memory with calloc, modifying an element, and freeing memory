@@ -1,0 +1,43 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+	int n = 3;
+	int* values = NULL;
+	
+	// Allocate space for 3 integers and set their values to zero
+	values = calloc(n, sizeof * values);
+
+	// Check that memory was successfully allocated before using it
+		if (values == NULL){
+			printf("Memory allocation failed\n");
+			return 1;
+		}
+
+		//Print the three initial values
+		printf("Before:");
+		for (int i = 0; i < n; i++) {
+			printf(" %d", values[i]);
+		}
+		printf("\n");
+
+		//Change the middle element
+		values[1] = 7;
+
+		//Print values again
+		printf("After:");
+		for (int i = 0; i < n; i++) {
+			printf(" %d", values[i]);
+		}
+		printf("\n");
+
+		//Release the allocated memory, then clear the pointer
+		free(values);
+		values = NULL;
+
+	return 0;
+}
+
+//calloc initializes the allocated memory to zero,
+// so the elements can be read before assigning values.
+// malloc does not initialize the memory, so values must be assigned before reading them
