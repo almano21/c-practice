@@ -1,0 +1,54 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Currency {
+    char code[4];
+    float rateToEUR;
+};
+
+struct CurrencyList {
+    struct Currency* data;
+    size_t count;
+    size_t capacity;
+};
+
+int main(void) {
+    struct CurrencyList list = {0};
+
+    // Allocate space for two Currency elements
+    list.data = malloc(2 * sizeof * list.data);
+
+    // Stop if memory allocation failed
+    if (list.data == NULL) {
+        puts("Memory error");
+        return 1;
+    }
+
+    // Memory has been allocated, but no currencies have been added
+    list.capacity = 2;
+
+    printf("count: %zu\n", list.count);
+    printf("capacity: %zu\n", list.capacity);
+    printf("bytes: %zu\n", list.capacity * sizeof * list.data);
+
+    // Release the allocated memory and reset every list field
+    free(list.data);
+    list.data = NULL;
+    list.count = 0;
+    list.capacity = 0;
+
+    // Print the NULL comparison result: 1 means true
+    printf("data == NULL: %d\n", list.data == NULL);
+    printf("count: %zu\n", list.count);
+    printf("capacity: %zu\n", list.capacity);
+
+    return 0;
+}
+
+/*
+count is zero because memory has been allocated for two currency slots, 
+but no currency has been stored in either slot yet.
+capacity is 2 because two slots are available. 
+Capacity is how many items can fit
+count is how many valid items are stored
+*/
