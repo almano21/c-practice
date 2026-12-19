@@ -1,0 +1,58 @@
+#include <stdio.h>
+
+int main(void) {
+	int x;
+
+	//Read and validate x
+	if (scanf_s("%d", &x) != 1)
+	{
+		printf("Error: Invalid input\n");
+		return 1;
+	}
+
+	if (x < -100 || x > 100)
+	{
+		printf("Error: Number must be between -100 and 100\n");
+		return 1;
+	}
+
+	//Declaring pt and initialising it
+	int* pt = &x;
+
+	//Printing value through pt 
+	printf("Before: %d\n", *pt);
+
+	//Doubling the value through pt
+	*pt = 2 * *pt;
+
+	printf("After: %d\n", x);
+
+
+	return 0;
+}
+
+//*pt = 2 * *pt; changes x without using its name
+
+// Test: input 7.
+// Expected: Before: 7; After: 14.
+// Actual: Before: 7; After: 14.
+
+// Test: input 0.
+// Expected: Before: 0; After: 0.
+// Actual: Before: 0; After: 0.
+
+// Test: input -5.
+// Expected: Before: -5; After: -10.
+// Actual: Before: -5; After: -10.
+
+// Test: input 100.
+// Expected: Before: 100; After: 200.
+// Actual: Before: 100; After: 200.
+
+// Test: input 101.
+// Expected: range error; do not double x.
+// Actual: range error; program ended without doubling x.
+
+// Test: input abc.
+// Expected: input error; do not double x.
+// Actual: input error; program ended without doubling x.
