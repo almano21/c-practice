@@ -1,0 +1,22 @@
+#include <stdio.h>
+
+int main(void) {
+	int num = 30;
+	int *p = &num;
+
+	//Print num and the value p points to
+	printf("Before: %d %d\n", num, *p);
+
+	//change num's value 
+	*p = 20;
+
+	//Print both values again
+	printf("After: %d %d\n", num, *p);
+
+	//Print num's address and the address stored in p.
+	printf("&num = %p\n", (void*)&num);
+	printf("p = %p\n", (void *)p);
+
+
+	return 0;
+}
