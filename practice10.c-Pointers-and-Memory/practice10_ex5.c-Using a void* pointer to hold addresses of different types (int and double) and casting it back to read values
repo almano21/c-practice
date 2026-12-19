@@ -1,0 +1,21 @@
+#include <stdio.h>
+
+int main(void) {
+	int number = 10;
+	double price = 2.5;
+	void* p = NULL;
+
+	//holding the address of number
+	p = &number;
+
+	//Convert p to int* to read an int from the address
+	printf("Integer: %d\n", *(int*)p);
+
+	// p now holds the address of price
+	p = &price;
+
+	//conevrt p to double* to read a double from the address
+	printf("Double: %.2f\n", *(double*)p);
+
+	return 0;
+}
