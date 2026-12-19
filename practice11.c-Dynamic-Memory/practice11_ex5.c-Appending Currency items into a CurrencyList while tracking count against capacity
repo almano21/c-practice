@@ -1,0 +1,60 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Currency {
+    char code[4];
+    float rateToEUR;
+};
+
+struct CurrencyList {
+    struct Currency* data;
+    size_t count;
+    size_t capacity;
+};
+
+int main(void) {
+    struct CurrencyList list = { 0 };
+
+    // Allocate space for two Currency elements
+    list.data = malloc(2 * sizeof * list.data);
+
+    if (list.data == NULL) {
+        puts("Memory error");
+        return 1;
+    }
+
+    list.capacity = 2;
+
+    struct Currency first = { "EUR", 1.0f };
+    struct Currency second = { "USD", 0.90f };
+
+    // Store the first currency at index 0, then increase count
+    list.data[list.count] = first;
+    list.count++;
+    printf("After EUR: %zu / %zu\n", list.count, list.capacity);
+
+    // Store the second currency at index 1, then increase count
+    list.data[list.count] = second;
+    list.count++;
+    printf("After USD: %zu / %zu\n", list.count, list.capacity);
+
+    // Print only the currencies that have been stored
+    for (size_t i = 0; i < list.count; i++) {
+        printf("%s %.3f\n",
+            list.data[i].code,
+            list.data[i].rateToEUR);
+    }
+
+    // Release the allocated memory and reset every list field
+    free(list.data);
+    list.data = NULL;
+    list.count = 0;
+    list.capacity = 0;
+
+    return 0;
+}
+/*
+If count++ is missing after storing a currency, count stays at the same
+index. The next currency would overwrite the previous one, and count
+would not show the correct number of stored currencies.
+*/
