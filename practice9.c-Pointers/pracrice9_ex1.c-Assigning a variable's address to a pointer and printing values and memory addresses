@@ -1,0 +1,33 @@
+#include <stdio.h>
+
+int main(void){
+	int number = 32;
+	int* pt; 
+
+	//Assigning the address of number
+    pt = &number;
+
+	//Printing the value, both addresses, and the value accessed through pt
+	printf("number: %d\n", number);
+	printf("&number: %p\n", (void*)&number);
+	printf("pt: %p\n", (void*)pt);
+	printf("*pt: %d\n", *pt);
+
+
+	return 0;
+}
+
+//pt stores the memory address of number.
+// Using *pt accesses the value at that address.
+
+// Test: number = 32.
+// Expected: number=32, *pt=32; pt and &number match.
+// Actual: number=32, *pt=32; pt and &number match.
+
+// Test: number = 0.
+// Expected: number=0, *pt=0; pt and &number match.
+// Actual: number=0, *pt=0; pt and &number match.
+
+// Test: number = -7.
+// Expected: number=-7, *pt=-7; pt and &number match.
+// Actual: number=-7, *pt=-7; pt and &number match.
