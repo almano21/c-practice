@@ -1,0 +1,20 @@
+#include <stdio.h>
+
+int main(void) {
+    
+    FILE* f = fopen("alert.txt", "w");
+
+    // Check that the file opened before writing to it
+    if (f == NULL) {
+        puts("Could not open file");
+        return 1;
+    }
+
+    // Write the message and end it with a newline
+    fputs("New login alert.\n", f);
+
+    
+    fclose(f);
+
+    return 0;
+}
