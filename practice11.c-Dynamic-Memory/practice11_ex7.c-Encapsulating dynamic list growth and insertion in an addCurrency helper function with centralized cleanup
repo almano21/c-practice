@@ -1,0 +1,88 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Currency {
+    char code[4];
+    float rateToEUR;
+};
+
+struct CurrencyList {
+    struct Currency* data;
+    size_t count;
+    size_t capacity;
+};
+
+int addCurrency(struct CurrencyList* list, struct Currency value) {
+    // If the list is full, request twice as much capacity
+    if (list->count == list->capacity) {
+        size_t newCapacity = list->capacity * 2;
+
+        // Keep the original pointer safe if realloc fails
+        struct Currency* temp =
+            realloc(list->data, newCapacity * sizeof * temp);
+
+        if (temp == NULL) {
+            return 0;
+        }
+
+        // Update the list only after successful reallocation
+        list->data = temp;
+        list->capacity = newCapacity;
+    }
+
+    // Store the currency, then increase the number of stored items
+    list->data[list->count] = value;
+    list->count++;
+
+    return 1;
+}
+
+int main(void) {
+    struct CurrencyList list = { 0 };
+    int status = 0;
+
+    // Allocate the initial capacity of two currencies
+    list.data = malloc(2 * sizeof * list.data);
+
+    if (list.data == NULL) {
+        puts("Memory error");
+        return 1;
+    }
+
+    list.capacity = 2;
+
+    struct Currency currencies[] = {
+        { "EUR", 1.0f },
+        { "USD", 0.90f },
+        { "JPY", 0.006f },
+        { "GBP", 1.15f },
+        { "CHF", 1.05f }
+    };
+
+    // Add each currency and check whether the operation succeeded
+    for (size_t i = 0; i < sizeof currencies / sizeof currencies[0]; i++) {
+        if (!addCurrency(&list, currencies[i])) {
+            puts("Memory error");
+            status = 1;
+            goto cleanup;
+        }
+
+        printf("%zu / %zu\n", list.count, list.capacity);
+    }
+
+    // Print all stored currencies
+    for (size_t i = 0; i < list.count; i++) {
+        printf("%s %.3f\n",
+            list.data[i].code,
+            list.data[i].rateToEUR);
+    }
+
+cleanup:
+    // Free and reset the list on success or error
+    free(list.data);
+    list.data = NULL;
+    list.count = 0;
+    list.capacity = 0;
+
+    return status;
+}
